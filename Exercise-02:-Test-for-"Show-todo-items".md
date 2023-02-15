@@ -15,7 +15,7 @@ Also, rendering in a wrapper allows us to set values for dependencies before our
 
 At the top of the test file, we create a component called: `WrapperComponent` which contains a router-outlet to render our component.
 
-<details><summary>Solution</summary>
+<details><summary>Solution</summary></details>
 
 ```
 
