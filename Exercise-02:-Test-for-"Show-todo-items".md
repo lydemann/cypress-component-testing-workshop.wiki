@@ -35,11 +35,29 @@ At the top of the test file, we create a component called: `WrapperComponent` wh
 
 ## Setting up the SIFERS setup
 
+A SIFERS setup functions purpose is:
+1. Simplify the setup for the test cases
+2. Render the component and set up the needed dependencies
+3. Allow for configuration of the component before it is initialized
+4. Return dependencies needed for the test cases
 
+
+Now we will create a function called `setup` which:
+
+1. Takes a todo list as an argument (which it will use to set the TodoListResourcesService `getTodos` response)
+2. Renders component using `mount` from Cypress
+3. Imports `RouterTestingModule` (with appRoutes), AppModule, and TranslateModule (with custom loader to set translations)
+4. Injects ngZone and navigates to using `router.navigate([''])`
 
 <details><summary>Solution</summary><blockquote>
 
 ```
+class CustomLoader implements TranslateLoader {
+	getTranslation(lang: string): Observable<any> {
+		return of(transactions);
+	}
+}
+
 	const setup = (initTodoItems: TodoItem[] = []) => {
 		return mount(WrapperComponent, {
 			imports: [
