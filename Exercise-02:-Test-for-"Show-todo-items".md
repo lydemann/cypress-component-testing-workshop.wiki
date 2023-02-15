@@ -11,6 +11,19 @@ Remember we want to interact and assert only with the edges of the system, so we
 <details><summary>Solution</summary><blockquote>
 
 ```
+	@Component({
+		selector: 'app-wrapper-component',
+		template: '<router-outlet></router-outlet>',
+	})
+	class WrapperComponent {
+		constructor(translateService: TranslateService) {
+			(window as any).config = config;
+
+			translateService.addLangs(['en']);
+			translateService.setDefaultLang('en');
+		}
+	}
+
 	const setup = (initTodoItems: TodoItem[] = []) => {
 		return mount(WrapperComponent, {
 			imports: [
