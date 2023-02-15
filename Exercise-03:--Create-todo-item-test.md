@@ -7,7 +7,9 @@ Hint: if you got lost, you can always check out the corresponding branch for the
 Go to the `todo-list.component.cy.ts` file and write a new test case with the name "should create todo item".
 
 <details><summary>Solution</summary><blockquote>
+
 ```
+
 	it('should create todo item', () => {
 		setup().then(({}) => {
 			const title = 'Some title';
@@ -24,4 +26,5 @@ Go to the `todo-list.component.cy.ts` file and write a new test case with the na
 			cy.get('[data-test=todo-item]').contains(formattedDueDate);
 		});
 	});
+
 ```
