@@ -4,9 +4,16 @@ Hint: if you got lost, you can always check out the corresponding branch for the
 
 # Exercise
 
-Go to the `todo-list.component.cy.ts` file and create the test for the test: "should show todo item".
+## Test setup
 
-Remember we want to interact and assert only with the edges of the system, so we will need to do some mocking of the TodoListResourcesService.
+We will need to do some test setup to ease our testing for the coming test cases.
+
+## Wrapper component
+
+We want to render our component in a wrapper component so it is routed as it would in the real app.
+Also, rendering in a wrapper allows us to set values for dependencies before our component is rendered.
+
+At the top of the test file, we create a component called: `WrapperComponent` which contains a router-outlet to render our component.
 
 <details><summary>Solution</summary><blockquote>
 
@@ -24,6 +31,15 @@ Remember we want to interact and assert only with the edges of the system, so we
 		}
 	}
 
+```
+
+## Setting up the SIFERS setup
+
+
+
+<details><summary>Solution</summary><blockquote>
+
+```
 	const setup = (initTodoItems: TodoItem[] = []) => {
 		return mount(WrapperComponent, {
 			imports: [
@@ -62,6 +78,21 @@ Remember we want to interact and assert only with the edges of the system, so we
 		);
 	};
 
+```
+
+## Writing the "Show todo item test"
+
+Go to the `todo-list.component.cy.ts` file and create the test for the test: "should show todo item".
+
+Remember we want to interact and assert only with the edges of the system, so we will need to do some mocking of the TodoListResourcesService.
+
+1. We will make sure we can pass the initial todo list to the setup function to render the component with that value.
+2. We will assert the component contains the todo list
+
+
+<details><summary>Solution</summary><blockquote>
+
+```
 	it('should show todo item', () => {
 		const title = 'Item to show';
 		const description = 'This item should be shown';
@@ -80,5 +111,4 @@ Remember we want to interact and assert only with the edges of the system, so we
 			cy.get('[data-test=todo-item]').contains(formattedDueDate);
 		});
 	});
-
 ```
