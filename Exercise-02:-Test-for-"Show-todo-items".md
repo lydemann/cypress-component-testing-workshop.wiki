@@ -18,23 +18,6 @@ At the top of the test file, we create a component called: `WrapperComponent` wh
 <details><summary>Solution</summary><blockquote>
 
 ```
-	public static createTodoItem() {
-		cy.get('[data-test=todo-title]').type('Some name');
-		cy.get('[data-test=todo-description]').type('Some description');
-		cy.get('[data-test=todo-duedate]').type('2019-10-10');
-
-		cy.get('[data-test=create-todo-submit]').click();
-
-		cy.get('[data-test=todo-item]').should('have.length', 6);
-	}
-```
-
-</blockquote></details>
-
-
-<details><summary>Solution</summary><blockquote>
-
-```
 	@Component({
 		selector: 'app-wrapper-component',
 		template: '<router-outlet></router-outlet>',
@@ -117,6 +100,9 @@ class CustomLoader implements TranslateLoader {
 	};
 
 ```
+</blockquote>
+</details>
+
 
 ## Writing the "Show todo item test"
 
@@ -150,3 +136,7 @@ Remember we want to interact and assert only with the edges of the system, so we
 		});
 	});
 ```
+
+</blockquote>
+</details>
+
