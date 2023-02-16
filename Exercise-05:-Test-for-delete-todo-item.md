@@ -36,6 +36,7 @@ The flow should be:
 		});
 	});
 ```
+</blockquote> </details>
 
 ## Running the test
 
