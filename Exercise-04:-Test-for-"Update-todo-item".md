@@ -61,6 +61,7 @@ it('should update todo item', () => {
 		});
 	});
 ```
+</blockquote></details>
 
 ## Running the test
 
