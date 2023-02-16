@@ -38,3 +38,9 @@ After the setup your project.json for todo-app-feature lib should have this:
 ```
 
 </blockquote></details>
+
+## Run it
+
+Run the tests for todo-app.component.cy.ts with:
+
+`nx run todo-app-feature:component-test --watch`
