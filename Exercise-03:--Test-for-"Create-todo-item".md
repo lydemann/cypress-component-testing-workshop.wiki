@@ -6,6 +6,11 @@ Hint: if you got lost, you can always check out the corresponding branch for the
 
 Go to the `todo-list.component.cy.ts` file and write a new test case with the name "should create todo item".
 
+The flow should be:
+1) Init component with empty todo list
+2) Fill in the form for creating todo item (check add-todo-reactive-forms.component.html)
+3) Assert that the todo item exist using `.contains`
+
 <details><summary>Solution</summary><blockquote>
 
 ```
@@ -28,3 +33,9 @@ Go to the `todo-list.component.cy.ts` file and write a new test case with the na
 	});
 
 ```
+
+## Running the test
+
+You should see a green test when running it with:
+
+`nx run todo-app-feature:component-test --watch`
