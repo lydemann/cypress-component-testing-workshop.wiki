@@ -36,3 +36,9 @@ The flow should be:
 		});
 	});
 ```
+
+## Running the test
+
+You should see a green test when running it with:
+
+`nx run todo-app-feature:component-test --watch`
